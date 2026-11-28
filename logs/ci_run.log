@@ -1,0 +1,86 @@
+=== CI Run: dbt deps && dbt build ===
+[0m09:34:54  Running with dbt=1.12.7
+[0m09:34:55  Updating lock file in file path: D:\ultra\devfest\cymbal-challenge-team\dbt_project/package-lock.yml
+[0m09:34:55  Installing dbt-labs/dbt_utils
+[0m09:34:56  Installed from version 1.4.1
+[0m09:34:56  Up to date!
+[0m09:35:01  Running with dbt=1.12.7
+[0m09:35:03  Registered adapter: bigquery=1.12.4
+[0m09:35:04  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m09:35:05  [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on
+'fct_customer_orders' in package 'cymbal_pets_analytics'
+(models\marts\schema.yml). Arguments to generic tests should be nested under the
+`arguments` property.
+[0m09:35:06  Found 5 models, 19 data tests, 2 sources, 6 metrics, 679 macros, 1 semantic model
+[0m09:35:06  
+[0m09:35:06  Concurrency: 4 threads (target='dev')
+[0m09:35:06  
+D:\ultra\devfest\.venv\Lib\site-packages\google\auth\_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+D:\ultra\devfest\.venv\Lib\site-packages\google\auth\_default.py:113: UserWarning: Your application has authenticated using end user credentials from Google Cloud SDK without a quota project. You might receive a "quota exceeded" or "API not enabled" error. See the following page for troubleshooting: https://cloud.google.com/docs/authentication/adc-troubleshooting/user-creds. 
+  warnings.warn(_CLOUD_SDK_CREDENTIALS_WARNING)
+WARNING:google.auth._default:No project ID could be determined. Consider running `gcloud config set project` or setting the GOOGLE_CLOUD_PROJECT environment variable
+[0m09:35:12  1 of 24 START sql table model cymbal_pets_semantic.metricflow_time_spine ....... [RUN]
+[0m09:35:13  2 of 24 START sql table model cymbal_pets_staging.stg_customers ................ [RUN]
+[0m09:35:13  3 of 24 START test source_not_null_cymbal_pets_order_items_order_id ............ [RUN]
+[0m09:35:13  4 of 24 START test source_not_null_cymbal_pets_order_items_order_item_id ....... [RUN]
+[0m09:35:15  4 of 24 PASS source_not_null_cymbal_pets_order_items_order_item_id ............. [[32mPASS[0m in 2.30s]
+[0m09:35:15  3 of 24 PASS source_not_null_cymbal_pets_order_items_order_id .................. [[32mPASS[0m in 2.33s]
+[0m09:35:15  5 of 24 START test source_not_null_cymbal_pets_orders_order_date ............... [RUN]
+[0m09:35:15  6 of 24 START test source_not_null_cymbal_pets_orders_order_id ................. [RUN]
+[0m09:35:16  1 of 24 OK created sql table model cymbal_pets_semantic.metricflow_time_spine .. [[32mCREATE TABLE (1.5k rows, 0 processed)[0m in 3.44s]
+[0m09:35:16  7 of 24 START test source_not_null_cymbal_pets_orders_order_type ............... [RUN]
+[0m09:35:16  2 of 24 OK created sql table model cymbal_pets_staging.stg_customers ........... [[32mCREATE TABLE (92.1k rows, 3.9 MiB processed)[0m in 3.88s]
+[0m09:35:16  8 of 24 START test source_unique_cymbal_pets_order_items_order_item_id ......... [RUN]
+[0m09:35:17  6 of 24 PASS source_not_null_cymbal_pets_orders_order_id ....................... [[32mPASS[0m in 2.55s]
+[0m09:35:17  9 of 24 START test source_unique_cymbal_pets_orders_order_id ................... [RUN]
+[0m09:35:17  5 of 24 PASS source_not_null_cymbal_pets_orders_order_date ..................... [[32mPASS[0m in 2.61s]
+[0m09:35:17  10 of 24 START test not_null_metricflow_time_spine_date_day .................... [RUN]
+[0m09:35:18  7 of 24 PASS source_not_null_cymbal_pets_orders_order_type ..................... [[32mPASS[0m in 1.98s]
+[0m09:35:18  11 of 24 START test unique_metricflow_time_spine_date_day ...................... [RUN]
+[0m09:35:19  8 of 24 PASS source_unique_cymbal_pets_order_items_order_item_id ............... [[32mPASS[0m in 2.25s]
+[0m09:35:19  12 of 24 START sql view model cymbal_pets_staging.stg_order_items .............. [RUN]
+[0m09:35:19  9 of 24 PASS source_unique_cymbal_pets_orders_order_id ......................... [[32mPASS[0m in 2.01s]
+[0m09:35:19  13 of 24 START sql view model cymbal_pets_staging.stg_orders ................... [RUN]
+[0m09:35:20  10 of 24 PASS not_null_metricflow_time_spine_date_day .......................... [[32mPASS[0m in 2.38s]
+[0m09:35:20  11 of 24 PASS unique_metricflow_time_spine_date_day ............................ [[32mPASS[0m in 2.09s]
+[0m09:35:20  12 of 24 OK created sql view model cymbal_pets_staging.stg_order_items ......... [[32mCREATE VIEW (0 processed)[0m in 1.64s]
+[0m09:35:21  13 of 24 OK created sql view model cymbal_pets_staging.stg_orders .............. [[32mCREATE VIEW (0 processed)[0m in 1.62s]
+[0m09:35:21  14 of 24 START sql incremental model cymbal_pets.fct_customer_orders ........... [RUN]
+[0m09:35:32  14 of 24 OK created sql incremental model cymbal_pets.fct_customer_orders ...... [[32mCREATE TABLE (2.0m rows, 262.2 MiB processed)[0m in 11.39s]
+[0m09:35:33  15 of 24 START test accepted_values_fct_customer_orders_customer_segment__B2B__B2C  [RUN]
+[0m09:35:33  16 of 24 START test accepted_values_fct_customer_orders_order_type__Online__Offline__B2B_Wholesale  [RUN]
+[0m09:35:33  17 of 24 START test not_null_fct_customer_orders_customer_segment .............. [RUN]
+[0m09:35:33  18 of 24 START test not_null_fct_customer_orders_is_b2b ........................ [RUN]
+[0m09:35:35  16 of 24 PASS accepted_values_fct_customer_orders_order_type__Online__Offline__B2B_Wholesale  [[32mPASS[0m in 2.14s]
+[0m09:35:35  19 of 24 START test not_null_fct_customer_orders_order_date .................... [RUN]
+[0m09:35:35  17 of 24 PASS not_null_fct_customer_orders_customer_segment .................... [[32mPASS[0m in 2.29s]
+[0m09:35:35  20 of 24 START test not_null_fct_customer_orders_order_id ...................... [RUN]
+[0m09:35:35  15 of 24 PASS accepted_values_fct_customer_orders_customer_segment__B2B__B2C ... [[32mPASS[0m in 2.32s]
+[0m09:35:35  21 of 24 START test not_null_fct_customer_orders_order_revenue ................. [RUN]
+[0m09:35:35  18 of 24 PASS not_null_fct_customer_orders_is_b2b .............................. [[32mPASS[0m in 2.35s]
+[0m09:35:35  22 of 24 START test not_null_fct_customer_orders_order_type .................... [RUN]
+[0m09:35:37  19 of 24 PASS not_null_fct_customer_orders_order_date .......................... [[32mPASS[0m in 2.01s]
+[0m09:35:37  23 of 24 START test not_null_fct_customer_orders_total_units ................... [RUN]
+[0m09:35:37  20 of 24 PASS not_null_fct_customer_orders_order_id ............................ [[32mPASS[0m in 2.00s]
+[0m09:35:37  24 of 24 START test unique_fct_customer_orders_order_id ........................ [RUN]
+[0m09:35:37  22 of 24 PASS not_null_fct_customer_orders_order_type .......................... [[32mPASS[0m in 2.15s]
+[0m09:35:37  21 of 24 PASS not_null_fct_customer_orders_order_revenue ....................... [[32mPASS[0m in 2.31s]
+[0m09:35:39  23 of 24 PASS not_null_fct_customer_orders_total_units ......................... [[32mPASS[0m in 2.34s]
+[0m09:35:39  24 of 24 PASS unique_fct_customer_orders_order_id .............................. [[32mPASS[0m in 2.32s]
+[0m09:35:39  
+[0m09:35:39  Finished running 1 incremental model, 2 table models, 19 data tests, 2 view models in 0 hours 0 minutes and 32.81 seconds (32.81s).
+[0m09:35:39  
+[0m09:35:39  [32mCompleted successfully[0m
+[0m09:35:39  
+[0m09:35:39  Done. PASS=24 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=24
+[0m09:35:39  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 2 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+exit = 0

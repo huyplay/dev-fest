@@ -1,0 +1,7 @@
+=== Task 01: sql/01_metrics_check.sql ===
+Command: bq --project_id=balmy-hologram-516108-g4 query --use_legacy_sql=false --dry_run --label datacloud:antigravity < sql/01_metrics_check.sql
+Query successfully validated. Assuming the tables are not modified, running this query will process 198866375 bytes (189.65 MB) of data.
+
+=== Task 04: sql/04_forecast.sql ===
+Command: bq --project_id=balmy-hologram-516108-g4 query --use_legacy_sql=false --dry_run --label datacloud:antigravity < sql/04_forecast.sql
+Query successfully validated. Assuming the tables are not modified, running this query will process 35187933 bytes (33.56 MB) of data.

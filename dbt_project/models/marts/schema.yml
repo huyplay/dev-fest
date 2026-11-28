@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: fct_customer_orders
+    description: >
+      Incremental order-level fact mart (strict 1-row-per-order grain), partitioned by
+      order_date (MONTH) and clustered by (is_b2b, customer_segment, order_type, customer_id).
+      Deduplicates 1:N promo_events joins via QUALIFY ROW_NUMBER().
+    columns:
+      - name: order_id
+        description: "Primary key uniquely identifying each order."
+        data_tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: "Order date (BigQuery partition column)."
+        data_tests:
+          - not_null
+      - name: order_type
+        description: "Sales channel (Online, Offline, B2B-Wholesale)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Online', 'Offline', 'B2B-Wholesale']
+      - name: is_b2b
+        description: "Boolean flag separating B2B wholesale orders from B2C retail orders."
+        data_tests:
+          - not_null
+      - name: customer_segment
+        description: "Canonical customer segment (B2B vs B2C)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['B2B', 'B2C']
+      - name: order_revenue
+        description: "Total post-discount net revenue for the order."
+        data_tests:
+          - not_null
+      - name: total_units
+        description: "Total item quantity purchased in the order."
+        data_tests:
+          - not_null

@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: cymbal_pets
+    description: "Immutable upstream Cymbal Pets raw tables in BigQuery."
+    database: balmy-hologram-516108-g4
+    schema: cymbal_pets
+    tables:
+      - name: orders
+        description: "Raw order header records across Online, Offline, and B2B-Wholesale channels."
+        columns:
+          - name: order_id
+            data_tests:
+              - unique
+              - not_null
+          - name: order_date
+            data_tests:
+              - not_null
+          - name: order_type
+            data_tests:
+              - not_null
+      - name: order_items
+        description: "Raw order line-item records with quantity and post-discount line price."
+        columns:
+          - name: order_item_id
+            data_tests:
+              - unique
+              - not_null
+          - name: order_id
+            data_tests:
+              - not_null

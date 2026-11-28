@@ -1,0 +1,32 @@
+name: 'cymbal_pets_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'cymbal_pets_bigquery'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  cloudsql_connection_id: 'balmy-hologram-516108-g4.us.cymbal-pets-cloudsql'
+  min_order_date: '2023-01-01'
+
+models:
+  cymbal_pets_analytics:
+    staging:
+      +materialized: view
+      +schema: cymbal_pets_staging
+    marts:
+      +materialized: incremental
+      +schema: cymbal_pets
+    semantic:
+      +materialized: table
+      +schema: cymbal_pets_semantic

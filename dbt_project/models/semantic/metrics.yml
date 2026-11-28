@@ -1,0 +1,120 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: "Daily time spine table powering MetricFlow / dbt Semantic Layer time-series queries."
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+        data_tests:
+          - unique
+          - not_null
+
+semantic_models:
+  - name: customer_orders
+    description: >
+      Order-grain semantic model backed by fct_customer_orders. Governs Retail (B2C) vs.
+      B2B-Wholesale segmentation centrally so BI tools never blend wholesale into retail_aov.
+    model: ref('fct_customer_orders')
+    defaults:
+      agg_time_dimension: order_date
+
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+      - name: store
+        type: foreign
+        expr: store_id
+
+    dimensions:
+      - name: order_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: is_b2b
+        type: categorical
+        description: "Boolean flag identifying B2B wholesale orders."
+      - name: customer_segment
+        type: categorical
+        description: "Canonical segment: B2B vs B2C."
+      - name: order_type
+        type: categorical
+        description: "Sales channel (Online, Offline, B2B-Wholesale)."
+      - name: promo_code
+        type: categorical
+        description: "Applied promotional voucher code."
+
+    measures:
+      - name: order_revenue
+        description: "Sum of post-discount net order revenue."
+        agg: sum
+        expr: order_revenue
+      - name: order_count
+        description: "Count of distinct orders."
+        agg: count
+        expr: order_id
+      - name: total_units_sold
+        description: "Total units sold across all line items."
+        agg: sum
+        expr: total_units
+
+metrics:
+  - name: retail_revenue
+    description: "Net revenue from B2C Retail orders only (strictly excluding B2B)."
+    type: simple
+    label: "Retail Revenue"
+    type_params:
+      measure: order_revenue
+    filter: |
+      {{ Dimension('order__is_b2b') }} = false
+
+  - name: retail_order_count
+    description: "Order count from B2C Retail orders only (strictly excluding B2B)."
+    type: simple
+    label: "Retail Order Count"
+    type_params:
+      measure: order_count
+    filter: |
+      {{ Dimension('order__is_b2b') }} = false
+
+  - name: retail_aov
+    description: >
+      Governed Retail Average Order Value (retail_revenue / retail_order_count).
+      Strictly isolates B2C Retail from B2B-Wholesale to eliminate mix-shift distortion.
+    type: ratio
+    label: "Retail AOV"
+    type_params:
+      numerator: retail_revenue
+      denominator: retail_order_count
+
+  - name: b2b_revenue
+    description: "Net revenue from B2B Wholesale orders."
+    type: simple
+    label: "B2B Revenue"
+    type_params:
+      measure: order_revenue
+    filter: |
+      {{ Dimension('order__is_b2b') }} = true
+
+  - name: b2b_order_count
+    description: "Order count from B2B Wholesale orders."
+    type: simple
+    label: "B2B Order Count"
+    type_params:
+      measure: order_count
+    filter: |
+      {{ Dimension('order__is_b2b') }} = true
+
+  - name: b2b_aov
+    description: "B2B Wholesale Average Order Value (b2b_revenue / b2b_order_count)."
+    type: ratio
+    label: "B2B AOV"
+    type_params:
+      numerator: b2b_revenue
+      denominator: b2b_order_count
